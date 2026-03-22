@@ -21,7 +21,7 @@ export async function GET(request: Request) {
                     lte: endDate,
                 }
             },
-            include: {
+            select: {
                 items: {
                     include: {
                         product: true

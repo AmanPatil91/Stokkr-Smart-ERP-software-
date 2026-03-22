@@ -121,6 +121,7 @@ model Invoice {
   isInterState       Boolean             @default(false)
   paymentMode        String              @default("CASH")
   partyId            String
+  userId             String?
   accountsReceivable AccountsReceivable?
   party              Party               @relation(fields: [partyId], references: [id])
   items              InvoiceItem[]
@@ -211,6 +212,7 @@ model SalesTransaction {
   area          String?
   saleType      String?
   gstNumber     String?
+  userId        String?
   createdAt     DateTime @default(now())
 
   @@unique([date, partyName, productName, amount], name: "sales_dedup")
@@ -234,6 +236,7 @@ model PurchaseTransaction {
   route         String?
   area          String?
   gstNumber     String?
+  userId        String?
   createdAt     DateTime @default(now())
 
   @@unique([date, supplierName, productName, amount], name: "purchase_dedup")
@@ -244,5 +247,13 @@ model Profile {
   name      String?
   role      String   @default("sales") // admin, manager, sales, accountant
   createdAt DateTime @default(now())
+}
+
+model DeliveryLocation {
+  id        String   @id @default(cuid())
+  orderId   String
+  latitude  Float
+  longitude Float
+  timestamp DateTime @default(now())
 }
 

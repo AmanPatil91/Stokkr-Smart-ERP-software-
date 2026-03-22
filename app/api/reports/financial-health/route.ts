@@ -24,6 +24,9 @@ export async function GET(request: NextRequest) {
     const endDate = new Date(year, month + 1, 0, 23, 59, 59, 999);
 
     const salesInvoices = await prisma.invoice.findMany({
+      select: {
+        totalAmount: true,
+      },
       where: {
         invoiceType: 'SALES',
         date: { gte: startDate, lte: endDate },

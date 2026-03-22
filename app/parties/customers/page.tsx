@@ -17,8 +17,17 @@ export default function CustomersPage() {
   const [contactNumber, setContactNumber] = useState(''); // 👈 New state
   const [email, setEmail] = useState(''); // 👈 New state
   const [gstin, setGstin] = useState('');
+  const [searchTerm, setSearchTerm] = useState(''); // 👈 Search state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const filteredParties = parties.filter((p) => {
+    const searchLower = searchTerm.toLowerCase();
+    return (
+      p.name.toLowerCase().includes(searchLower) ||
+      (p.contactNumber && p.contactNumber.includes(searchTerm))
+    );
+  });
 
   const fetchParties = async () => {
     try {
@@ -140,13 +149,29 @@ export default function CustomersPage() {
           </div>
 
           {/* List of Existing Customers */}
-          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
-            <h2 className="text-lg font-semibold text-gray-900 mb-6">Existing Customers</h2>
-            {parties.length === 0 ? (
-              <p className="text-gray-500 text-center py-8">No customers found. Add one using the form.</p>
+          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex flex-col h-full">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-lg font-semibold text-gray-900">Existing Customers</h2>
+            </div>
+
+            {/* Search Bar */}
+            <div className="mb-4">
+              <input
+                type="text"
+                placeholder="Search by name or mobile..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              />
+            </div>
+
+            {filteredParties.length === 0 ? (
+              <p className="text-gray-500 text-center py-8 flex-1">
+                {parties.length === 0 ? 'No customers found. Add one using the form.' : 'No customers match your search.'}
+              </p>
             ) : (
-              <div className="space-y-4">
-                {parties.map((party) => (
+              <div className="space-y-4 overflow-y-auto pr-2 max-h-[600px]">
+                {filteredParties.map((party) => (
                   <div key={party.id} className="p-4 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors">
                     <p className="font-semibold text-gray-900">{party.name}</p>
                     {party.contactNumber && <p className="text-sm text-gray-600">📞 {party.contactNumber}</p>}

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { formatINR } from '@/lib/currency';
 import { exportToCSV, formatCurrencyForCSV } from '@/lib/csvExport';
+import DeliveryTrackerSection from '@/components/DeliveryTrackerSection';
 
 type SalesSummary = {
   totalSales: number;
@@ -312,6 +313,9 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        {/* Delivery Tracking Widget */}
+        <DeliveryTrackerSection />
 
         {/* Financial Health Section with Month Selector */}
         {financialHealth && (

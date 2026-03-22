@@ -3,6 +3,7 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 import * as xlsx from 'xlsx';
 import { prisma } from '@/lib/prisma';
+import { requireApiAuth } from '@/utils/supabase/api-auth';
 
 // ── Busy/Tally Header Detection ──────────────────────────────────────
 // Busy/Tally reports have metadata rows before the real headers.
@@ -130,6 +131,9 @@ function isSummaryRow(mapped: Record<string, any>): boolean {
 
 // ══════════════════════════════════════════════════════════════════════
 export async function POST(request: Request) {
+    const { authorized, response, user } = await requireApiAuth(['admin', 'manager']);
+    if (!authorized) return response;
+
     try {
         const { filePath, type } = await request.json();
 
@@ -271,6 +275,7 @@ export async function POST(request: Request) {
                     area: r.area,
                     saleType: r.saleType,
                     gstNumber: r.gstNumber,
+                    userId: user?.id,
                 }));
 
                 try {
@@ -304,6 +309,7 @@ export async function POST(request: Request) {
                     route: r.route,
                     area: r.area,
                     gstNumber: r.gstNumber,
+                    userId: user?.id,
                 }));
 
                 try {

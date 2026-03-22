@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { formatINR } from '@/lib/currency';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { RoleGuard } from '@/components/RoleGuard';
+import GlobalSearch from '@/components/GlobalSearch';
 
 export default function HomePage() {
   const router = useRouter();
@@ -21,10 +22,16 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [question, setQuestion] = useState('');
   const [mounted, setMounted] = useState(false);
+  const chatEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Auto-scroll to latest message
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [chatHistory, loading]);
 
   const formatCurrency = formatINR;
 
@@ -37,17 +44,15 @@ export default function HomePage() {
     setLoading(true);
 
     try {
-      console.log('HomePage: Sending question to AI...', q);
-      const res = await fetch('/api/ai/insights', {
+      const res = await fetch('/api/chatbot', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q })
+        body: JSON.stringify({ message: q })
       });
 
       const data = await res.json();
-      console.log('HomePage: AI Response received', data);
 
-      const reply = data.reply || data.insight || 'I received an unexpected response format.';
+      const reply = data.reply || 'I received an unexpected response format.';
       setChatHistory(prev => [...prev, { role: 'ai' as const, content: reply }]);
     } catch (err) {
       console.error('HomePage: AI Error', err);
@@ -60,12 +65,16 @@ export default function HomePage() {
   const modules = [
     { href: '/parties', label: 'Manage Parties', icon: '👥', desc: 'Customers & Suppliers', allowedRoles: ['admin', 'manager', 'sales'] },
     { href: '/sales/new', label: 'Create Sales Invoice', icon: '📋', desc: 'New Invoice', allowedRoles: ['admin', 'sales'] },
+    { href: '/invoices', label: 'All Invoices', icon: '📄', desc: 'View & Filter Invoices', allowedRoles: ['admin', 'manager', 'sales', 'accountant'] },
+    { href: '/transactions/sales', label: 'Sales History', icon: '🛒', desc: 'View Sales Items', allowedRoles: ['admin', 'manager', 'sales', 'accountant'] },
+    { href: '/transactions/purchases', label: 'Purchase History', icon: '📥', desc: 'View Purchase Items', allowedRoles: ['admin', 'manager', 'accountant'] },
     { href: '/inventory', label: 'Manage Inventory', icon: '📦', desc: 'Stock & Products', allowedRoles: ['admin', 'manager'] },
     { href: '/accounts-receivable', label: 'Accounts Receivable', icon: '💰', desc: 'Customer Payments', allowedRoles: ['admin', 'accountant'] },
     { href: '/accounts-payable', label: 'Accounts Payable', icon: '💳', desc: 'Supplier Payments', allowedRoles: ['admin', 'accountant'] },
     { href: '/expenses', label: 'Track Expenses', icon: '💸', desc: 'Expense Management', allowedRoles: ['admin', 'manager', 'accountant'] },
-    { href: '/import', label: 'Data Import', icon: '📥', desc: 'Upload Sales/Purchase data', allowedRoles: ['admin'] },
+    { href: '/import', label: 'Data Import', icon: '🚀', desc: 'Upload Sales/Purchase data', allowedRoles: ['admin'] },
     { href: '/dashboard', label: 'View Dashboard', icon: '📊', desc: 'Analytics', allowedRoles: ['admin', 'manager', 'accountant'] },
+    { href: '/settings/backup', label: 'System Settings', icon: '⚙️', desc: 'Backup & Restore Database', allowedRoles: ['admin'] },
   ];
 
   // Show loading only during actual auth check
@@ -82,9 +91,14 @@ export default function HomePage() {
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-3xl font-bold text-gray-900">Welcome to your ERP</h1>
-          <p className="text-gray-600 mt-2">Manage your business operations efficiently</p>
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6 relative z-[60]">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Welcome to your ERP</h1>
+            <p className="text-gray-600 mt-2">Manage your business operations efficiently</p>
+          </div>
+          <div className="w-full md:w-1/2">
+            <GlobalSearch />
+          </div>
         </div>
 
         {/* AI Features Section */}
@@ -154,6 +168,7 @@ export default function HomePage() {
                         )}
                       </>
                     )}
+                    <div ref={chatEndRef} />
                   </div>
 
                   <div className="flex gap-2">
@@ -161,7 +176,7 @@ export default function HomePage() {
                       type="text"
                       value={question}
                       onChange={(e) => setQuestion(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && askAI(question)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askAI(question); } }}
                       placeholder="Ask about your business..."
                       className="flex-1 p-3 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
                     />

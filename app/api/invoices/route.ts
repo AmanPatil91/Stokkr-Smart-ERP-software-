@@ -4,7 +4,7 @@ import { calculateFifoCogs, reduceBatchQuantities } from '@/lib/cogsCalculator';
 import { requireApiAuth } from '@/utils/supabase/api-auth';
 
 export async function POST(request: Request) {
-  const { authorized, response } = await requireApiAuth(['sales', 'admin']);
+  const { authorized, response, user } = await requireApiAuth(['sales', 'admin']);
   if (!authorized) return response;
 
   try {
@@ -94,6 +94,7 @@ export async function POST(request: Request) {
           invoiceNumber: `INV-${Date.now()}`,
           invoiceType: 'SALES',
           partyId: partyId,
+          userId: user?.id,
           subTotalAmount: calculatedSubTotal,
           taxAmount: calculatedTaxAmount,
           totalAmount: calculatedSubTotal + calculatedTaxAmount,
@@ -167,5 +168,77 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ error: 'Transaction failed. No changes were saved.' }, { status: 500 });
+  }
+}
+
+export async function GET(req: Request) {
+  const { authorized, response, user, role } = await requireApiAuth(['admin', 'manager', 'sales', 'accountant']);
+  if (!authorized) return response;
+
+  try {
+    const url = new URL(req.url);
+    const searchParams = url.searchParams;
+    const q = searchParams.get('q') || '';
+    const start = searchParams.get('start');
+    const end = searchParams.get('end');
+
+    // RBAC Context Builder
+    const isSales = role === 'sales';
+    const ownerFilter = isSales && user ? { userId: user.id } : {};
+
+    // Date Bounds
+    const dateFilter: any = {};
+    if (start && end) {
+      dateFilter.gte = new Date(start);
+      const endDate = new Date(end);
+      endDate.setHours(23, 59, 59, 999);
+      dateFilter.lte = endDate;
+    }
+
+    const whereClause: any = {
+      ...ownerFilter,
+    };
+
+    if (Object.keys(dateFilter).length > 0) {
+      whereClause.date = dateFilter;
+    }
+
+    if (q) {
+      whereClause.OR = [
+        { invoiceNumber: { contains: q, mode: 'insensitive' } },
+        { party: { name: { contains: q, mode: 'insensitive' } } }
+      ];
+    }
+
+    const invoices = await prisma.invoice.findMany({
+      where: whereClause,
+      select: {
+        id: true,
+        invoiceNumber: true,
+        date: true,
+        totalAmount: true,
+        paymentMode: true,
+        party: { select: { name: true } },
+        accountsReceivable: { select: { paymentStatus: true } }
+      },
+      orderBy: { date: 'desc' },
+      take: 200
+    });
+
+    // Remap data trivially for UI presentation
+    const mapped = invoices.map((inv: any) => ({
+      id: inv.id,
+      invoiceNumber: inv.invoiceNumber,
+      date: inv.date,
+      customerName: inv.party?.name || 'Unknown',
+      totalAmount: inv.totalAmount,
+      paymentMode: inv.paymentMode,
+      paymentStatus: inv.accountsReceivable ? inv.accountsReceivable.paymentStatus : 'PAID' // CASH defaults to PAID
+    }));
+
+    return NextResponse.json(mapped, { status: 200 });
+  } catch (error) {
+    console.error('Invoice GET API:', error);
+    return NextResponse.json({ error: 'Failed to fetch invoices' }, { status: 500 });
   }
 }

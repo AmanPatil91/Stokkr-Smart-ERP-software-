@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireApiAuth } from '@/utils/supabase/api-auth';
 
 
 export async function POST(request: Request) {
+  const { authorized, response, user } = await requireApiAuth(['admin', 'manager', 'sales', 'accountant']);
+  if (!authorized) return response;
+
   try {
     const body = await request.json();
     const { partyId, items } = body;
@@ -20,6 +24,7 @@ export async function POST(request: Request) {
           invoiceNumber: `PUR-${Date.now()}`,
           invoiceType: 'PURCHASE',
           partyId: partyId,
+          userId: user?.id,
           totalAmount: totalAmount,
         },
       });
