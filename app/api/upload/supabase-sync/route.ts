@@ -4,6 +4,7 @@ import { join } from 'path';
 import * as xlsx from 'xlsx';
 import { prisma } from '@/lib/prisma';
 import { requireApiAuth } from '@/utils/supabase/api-auth';
+import { logAudit } from '@/lib/auditLog';
 
 // ── Busy/Tally Header Detection ──────────────────────────────────────
 // Busy/Tally reports have metadata rows before the real headers.
@@ -339,6 +340,13 @@ export async function POST(request: Request) {
                 errors,
                 type,
             }
+        });
+
+        await logAudit({
+            user: { id: user?.id, email: user?.email, role: 'admin' }, // We used requireApiAuth
+            action: 'CREATE',
+            module: type === 'sales' ? 'Sales' : 'Purchase',
+            description: `Imported ${inserted} ${type} transactions from Excel. Skipped ${skipped}, Errors ${errors}.`,
         });
 
     } catch (error: any) {

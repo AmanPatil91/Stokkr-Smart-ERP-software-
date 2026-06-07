@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { formatINR } from '@/lib/currency';
+import { ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
 type Transaction = {
     id: string;
@@ -14,6 +15,11 @@ type Transaction = {
     amount: number;
 };
 
+type SortConfig = {
+    key: keyof Transaction | '';
+    direction: 'asc' | 'desc';
+};
+
 export default function SalesTransactionsPage() {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const [loading, setLoading] = useState(true);
@@ -22,6 +28,10 @@ export default function SalesTransactionsPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
+
+    const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'date', direction: 'desc' });
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
 
     const fetchTransactions = async () => {
         setLoading(true);
@@ -36,6 +46,7 @@ export default function SalesTransactionsPage() {
             if (!res.ok) throw new Error('Failed to fetch sales transactions');
             const data = await res.json();
             setTransactions(data);
+            setCurrentPage(1); // Reset page on new fetch
         } catch (err: any) {
             setError(err.message);
         } finally {
@@ -55,6 +66,50 @@ export default function SalesTransactionsPage() {
         setStartDate('');
         setEndDate('');
     };
+
+    const handleSort = (key: keyof Transaction) => {
+        let direction: 'asc' | 'desc' = 'asc';
+        if (sortConfig.key === key && sortConfig.direction === 'asc') {
+            direction = 'desc';
+        }
+        setSortConfig({ key, direction });
+    };
+
+    const sortedTransactions = useMemo(() => {
+        let sortable = [...transactions];
+        if (sortConfig.key) {
+            sortable.sort((a, b) => {
+                const aValue = a[sortConfig.key as keyof Transaction];
+                const bValue = b[sortConfig.key as keyof Transaction];
+
+                if (aValue === null) return 1;
+                if (bValue === null) return -1;
+
+                if (aValue < bValue) return sortConfig.direction === 'asc' ? -1 : 1;
+                if (aValue > bValue) return sortConfig.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+        return sortable;
+    }, [transactions, sortConfig]);
+
+    const totalPages = Math.ceil(sortedTransactions.length / itemsPerPage);
+    const paginatedTransactions = sortedTransactions.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
+
+    const Th = ({ label, sortKey, align = 'left' }: { label: string, sortKey: keyof Transaction, align?: 'left' | 'right' }) => (
+        <th 
+            className={`px-6 py-4 font-bold border-b border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors ${align === 'right' ? 'text-right' : 'text-left'}`}
+            onClick={() => handleSort(sortKey)}
+        >
+            <div className={`flex items-center gap-1 ${align === 'right' ? 'justify-end' : 'justify-start'}`}>
+                {label}
+                <ArrowUpDown size={14} className="text-gray-400" />
+            </div>
+        </th>
+    );
 
     return (
         <div className="min-h-screen bg-gray-50 p-6 md:p-8">
@@ -98,7 +153,7 @@ export default function SalesTransactionsPage() {
                     </div>
                     {(searchTerm || startDate || endDate) && (
                         <div className="mt-4 flex justify-end">
-                            <button onClick={clearFilters} className="text-sm text-gray-500 hover:text-gray-800 underline">
+                            <button onClick={clearFilters} className="text-sm text-gray-500 hover:text-gray-800 underline font-medium">
                                 Clear Filters
                             </button>
                         </div>
@@ -108,7 +163,7 @@ export default function SalesTransactionsPage() {
                 {error && <div className="bg-red-50 text-red-700 p-4 rounded-lg mb-6">{error}</div>}
 
                 {/* Table */}
-                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     {loading && transactions.length === 0 ? (
                         <div className="p-12 text-center text-gray-500">Loading records...</div>
                     ) : transactions.length === 0 ? (
@@ -116,34 +171,76 @@ export default function SalesTransactionsPage() {
                             <p className="text-gray-500 text-lg">No matching records found.</p>
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse">
-                                <thead className="bg-gray-50 text-gray-600 text-sm">
-                                    <tr>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200">Date</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200">Invoice No</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200">Customer</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200">Product</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200 text-right">Qty</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200 text-right">Rate</th>
-                                        <th className="px-6 py-4 font-semibold border-b border-gray-200 text-right">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="text-sm">
-                                    {transactions.map((tx) => (
-                                        <tr key={tx.id} className="hover:bg-blue-50/50 transition-colors border-b border-gray-100 last:border-0">
-                                            <td className="px-6 py-4 text-gray-600">{tx.date ? new Date(tx.date).toLocaleDateString() : '-'}</td>
-                                            <td className="px-6 py-4 text-gray-700">{tx.invoiceNumber || '-'}</td>
-                                            <td className="px-6 py-4 font-medium text-gray-900">{tx.partyName}</td>
-                                            <td className="px-6 py-4 text-gray-800">{tx.productName}</td>
-                                            <td className="px-6 py-4 text-right text-gray-600">{Number(tx.quantity).toLocaleString('en-IN')}</td>
-                                            <td className="px-6 py-4 text-right text-gray-600">{formatINR(tx.rate)}</td>
-                                            <td className="px-6 py-4 text-right font-bold text-green-700">+{formatINR(tx.amount)}</td>
+                        <>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead className="bg-gray-50/80 text-gray-700 text-sm uppercase tracking-wider">
+                                        <tr>
+                                            <Th label="Date" sortKey="date" />
+                                            <Th label="Invoice No" sortKey="invoiceNumber" />
+                                            <Th label="Customer" sortKey="partyName" />
+                                            <Th label="Product" sortKey="productName" />
+                                            <Th label="Qty" sortKey="quantity" align="right" />
+                                            <Th label="Rate" sortKey="rate" align="right" />
+                                            <Th label="Amount" sortKey="amount" align="right" />
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+                                    <tbody className="text-sm">
+                                        {paginatedTransactions.map((tx) => (
+                                            <tr key={tx.id} className="hover:bg-blue-50/50 even:bg-slate-50 border-b border-gray-100 last:border-0 transition-colors">
+                                                <td className="px-6 py-4 text-gray-600 whitespace-nowrap">
+                                                    {tx.date ? new Date(tx.date).toLocaleDateString() : '-'}
+                                                </td>
+                                                <td className="px-6 py-4 text-gray-700 font-medium">
+                                                    {tx.invoiceNumber || '-'}
+                                                </td>
+                                                <td className="px-6 py-4 font-semibold text-gray-900">
+                                                    {tx.partyName}
+                                                </td>
+                                                <td className="px-6 py-4 text-gray-800">
+                                                    {tx.productName}
+                                                </td>
+                                                <td className="px-6 py-4 text-right text-gray-600 font-medium">
+                                                    {Number(tx.quantity).toLocaleString('en-IN')}
+                                                </td>
+                                                <td className="px-6 py-4 text-right text-gray-600 font-medium">
+                                                    {formatINR(tx.rate)}
+                                                </td>
+                                                <td className="px-6 py-4 text-right font-bold text-green-600 bg-green-50/30">
+                                                    +{formatINR(tx.amount)}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Pagination */}
+                            <div className="px-6 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
+                                <span className="text-sm text-gray-600">
+                                    Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, sortedTransactions.length)} of {sortedTransactions.length} entries
+                                </span>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                                        disabled={currentPage === 1}
+                                        className="p-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                    >
+                                        <ChevronLeft size={16} />
+                                    </button>
+                                    <span className="text-sm font-medium text-gray-700 px-2 min-w-[3rem] text-center">
+                                        {currentPage} / {totalPages}
+                                    </span>
+                                    <button
+                                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                                        disabled={currentPage === totalPages}
+                                        className="p-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                    >
+                                        <ChevronRight size={16} />
+                                    </button>
+                                </div>
+                            </div>
+                        </>
                     )}
                 </div>
             </div>

@@ -257,3 +257,21 @@ model DeliveryLocation {
   timestamp DateTime @default(now())
 }
 
+model AuditLog {
+  id          String   @id @default(uuid())
+  user_id     String?
+  user_email  String?
+  role        String?
+  action      String
+  module      String
+  entity_id   String?
+  description String
+  old_data    Json?
+  new_data    Json?
+  created_at  DateTime @default(now())
+
+  @@index([user_id])
+  @@index([module])
+  @@index([created_at])
+}
+

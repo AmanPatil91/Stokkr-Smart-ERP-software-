@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { formatINR } from '@/lib/currency';
 import { exportToCSV, formatCurrencyForCSV } from '@/lib/csvExport';
 import DeliveryTrackerSection from '@/components/DeliveryTrackerSection';
-
+import { DashboardCharts } from '@/components/DashboardCharts';
+import DashboardSkeleton from '@/components/ui/DashboardSkeleton';
+import { TrendingUp, ShoppingCart, DollarSign, AlertTriangle } from 'lucide-react';
 type SalesSummary = {
   totalSales: number;
 };
@@ -203,8 +205,29 @@ export default function DashboardPage() {
     exportToCSV({ filename, headers, rows });
   };
 
-  if (loading) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><p className="text-gray-600">Loading dashboard...</p></div>;
-  if (error) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><p className="text-red-600">Error: {error}</p></div>;
+  if (loading) return <DashboardSkeleton />;
+  
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-8 flex flex-col items-center justify-center min-h-[400px] text-center">
+            <AlertTriangle className="text-red-500 w-16 h-16 mb-4" />
+            <h2 className="text-2xl font-bold text-red-900 mb-2">Failed to Load Dashboard</h2>
+            <p className="text-red-600 max-w-md mx-auto mb-6">
+              We encountered an error while retrieving your data: {error}. Please check your connection and try again.
+            </p>
+            <button 
+              onClick={() => window.location.reload()} 
+              className="px-6 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium shadow-sm"
+            >
+              Reload Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
@@ -276,43 +299,62 @@ export default function DashboardPage() {
         </div>
 
         {/* Metrics Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Total Sales</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">
-                  ${salesData?.totalSales ? salesData.totalSales.toFixed(2) : '0.00'}
-                </p>
-              </div>
-              <div className="text-4xl">💰</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {/* Total Sales */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+              <DollarSign className="text-blue-600" size={24} />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Total Sales</p>
+              <p className="text-2xl font-bold text-gray-900 leading-tight">
+                ₹{salesData?.totalSales ? salesData.totalSales.toFixed(2) : '0.00'}
+              </p>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Total Products</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">
-                  {stockData?.length || 0}
-                </p>
-              </div>
-              <div className="text-4xl">📦</div>
+          {/* Total Purchases (Approximated via Expenses) */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center shrink-0">
+              <ShoppingCart className="text-indigo-600" size={24} />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Total Expenses</p>
+              <p className="text-2xl font-bold text-gray-900 leading-tight">
+                ₹{monthlyPL?.totalExpenses?.toFixed(2) || '0.00'}
+              </p>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Total Stock</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">
-                  {stockData?.reduce((sum, item) => sum + item.currentStock, 0) || 0}
-                </p>
-              </div>
-              <div className="text-4xl">📊</div>
+          {/* Profit */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+              <TrendingUp className="text-green-600" size={24} />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Net Profit</p>
+              <p className={`text-2xl font-bold leading-tight ${monthlyPL?.netProfitLoss && monthlyPL.netProfitLoss < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                ₹{monthlyPL?.netProfitLoss?.toFixed(2) || '0.00'}
+              </p>
+            </div>
+          </div>
+
+          {/* Low Stock Alerts */}
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center shrink-0">
+              <AlertTriangle className="text-orange-600" size={24} />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Low Stock Alerts</p>
+              <p className="text-2xl font-bold text-gray-900 leading-tight">
+                {lowStockProducts.length || 0}
+              </p>
             </div>
           </div>
         </div>
+
+        {/* Analytics Charts */}
+        <DashboardCharts topProducts={turnoverData?.rankings?.fastMoving || []} />
 
         {/* Delivery Tracking Widget */}
         <DeliveryTrackerSection />

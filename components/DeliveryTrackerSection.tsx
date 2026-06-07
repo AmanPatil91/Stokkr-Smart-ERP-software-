@@ -2,23 +2,14 @@
 
 import { useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
+import { Search, Map as MapIcon, Crosshair, Clock, Box, ShieldCheck, Activity } from 'lucide-react';
 
 // Dynamically import DeliveryMap with SSR disabled (Leaflet requires window/document)
 const DeliveryMap = dynamic(() => import('@/components/DeliveryMap'), {
   ssr: false,
   loading: () => (
-    <div style={{
-      width: '100%',
-      height: '400px',
-      borderRadius: '12px',
-      background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: '#8892b0',
-      fontSize: '14px',
-    }}>
-      Loading map...
+    <div className="w-full h-full flex items-center justify-center bg-slate-50 text-slate-400">
+      Loading mapping module...
     </div>
   ),
 });
@@ -50,140 +41,21 @@ export default function DeliveryTrackerSection() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-6 mb-8 overflow-hidden relative">
+    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
         <div>
           <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-            <span className="text-2xl">📍</span> Live Delivery Tracking
+            <MapIcon className="text-indigo-600" size={24} /> 
+            Live Delivery Tracking
           </h2>
-          <p className="text-sm text-gray-500 mt-1">Track driver location in real-time or broadcast GPS position.</p>
+          <p className="text-sm text-gray-500 mt-1">Track driver location in real-time or broadcast GPS position globally.</p>
         </div>
       </div>
 
-      <div style={{
-        background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)',
-        borderRadius: '16px',
-        padding: '24px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '20px',
-      }}>
-        {/* Controls Panel */}
-        <div style={{
-          background: 'rgba(255,255,255,0.04)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '16px',
-          padding: '20px 24px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '12px',
-          alignItems: 'flex-end',
-        }}>
-          <div style={{ flex: '1 1 260px' }}>
-            <label style={{
-              display: 'block',
-              color: '#8892b0',
-              fontSize: '12px',
-              fontWeight: 600,
-              marginBottom: '6px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-            }}>
-              Order ID
-            </label>
-            <input
-              type="text"
-              value={orderId}
-              onChange={(e) => setOrderId(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleStartTracking(); }}
-              placeholder="Enter order ID to track..."
-              style={{
-                width: '100%',
-                padding: '10px 14px',
-                borderRadius: '10px',
-                border: '1px solid rgba(255,255,255,0.12)',
-                background: 'rgba(255,255,255,0.06)',
-                color: '#ccd6f6',
-                fontSize: '14px',
-                outline: 'none',
-                transition: 'border-color 0.2s ease',
-              }}
-              onFocus={(e) => { e.currentTarget.style.borderColor = '#7c3aed'; }}
-              onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; }}
-            />
-          </div>
-
-          <button
-            onClick={handleStartTracking}
-            style={{
-              padding: '10px 24px',
-              borderRadius: '10px',
-              border: 'none',
-              background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
-              color: '#fff',
-              fontSize: '14px',
-              fontWeight: 600,
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              boxShadow: '0 4px 15px rgba(124, 58, 237, 0.3)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-1px)';
-              e.currentTarget.style.boxShadow = '0 6px 20px rgba(124, 58, 237, 0.45)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 15px rgba(124, 58, 237, 0.3)';
-            }}
-          >
-            🔍 Track Order
-          </button>
-
-          {activeOrderId && (
-            <button
-              onClick={handleToggleBroadcast}
-              style={{
-                padding: '10px 24px',
-                borderRadius: '10px',
-                border: 'none',
-                background: isTracking
-                  ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
-                  : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                color: '#fff',
-                fontSize: '14px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: isTracking
-                  ? '0 4px 15px rgba(239, 68, 68, 0.3)'
-                  : '0 4px 15px rgba(16, 185, 129, 0.3)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              {isTracking ? '⏹ Stop Broadcasting' : '📡 Start Broadcasting GPS'}
-            </button>
-          )}
-        </div>
-
-        {/* Map Container */}
-        <div style={{
-          background: 'rgba(255,255,255,0.04)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '16px',
-          padding: '4px',
-          overflow: 'hidden',
-          height: '500px',
-          position: 'relative',
-        }}>
+      <div className="relative w-full h-[600px] rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+        
+        {/* Map Layer */}
+        <div className="absolute inset-0 z-0">
           {activeOrderId ? (
             <DeliveryMap
               orderId={activeOrderId}
@@ -191,115 +63,127 @@ export default function DeliveryTrackerSection() {
               onLocationUpdate={handleLocationUpdate}
             />
           ) : (
-            <div style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#8892b0',
-              gap: '12px',
-            }}>
-              <span style={{ fontSize: '48px', opacity: 0.4 }}>🗺️</span>
-              <p style={{ fontSize: '14px', margin: 0 }}>Enter an Order ID above to start tracking</p>
+            <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 p-6">
+              <MapIcon size={48} className="opacity-20 mb-4" />
+              <p className="text-sm">Enter an Order ID to start tracking.</p>
             </div>
           )}
         </div>
 
-        {/* Info Panel */}
+        {/* Floating Controls (Top Left) */}
+        <div className="absolute top-4 left-4 z-[1000] w-[320px] max-w-[calc(100vw-2rem)]">
+          <div className="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-200">
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Order ID</label>
+            <div className="flex gap-2 mb-3">
+              <input
+                type="text"
+                value={orderId}
+                onChange={(e) => setOrderId(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleStartTracking(); }}
+                placeholder="Ex. ORD-9812..."
+                className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors shadow-sm"
+              />
+              <button
+                onClick={handleStartTracking}
+                className="bg-indigo-600 text-white p-2 rounded-lg hover:bg-indigo-700 transition-colors shadow-sm flex items-center justify-center"
+              >
+                <Search size={18} />
+              </button>
+            </div>
+
+            {activeOrderId && (
+              <button
+                onClick={handleToggleBroadcast}
+                className={`w-full py-2 px-4 rounded-lg text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2 ${
+                  isTracking 
+                    ? 'bg-red-500 hover:bg-red-600 text-white' 
+                    : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+                }`}
+              >
+                {isTracking ? (
+                  <>Stop Broadcast</>
+                ) : (
+                  <>Start Broadcast</>
+                )}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Floating Info Panel (Top Right - visible only when active) */}
         {activeOrderId && (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '16px',
-          }}>
-            {/* Order ID Card */}
-            <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '14px',
-              padding: '18px 20px',
-            }}>
-              <p style={{ color: '#8892b0', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 6px 0' }}>
-                Order ID
-              </p>
-              <p style={{ color: '#ccd6f6', fontSize: '18px', fontWeight: 700, margin: 0, fontFamily: 'monospace' }}>
-                {activeOrderId}
-              </p>
+          <div className="absolute top-4 right-4 z-[1000] hidden md:flex flex-col gap-3 w-[260px]">
+            {/* Status Card */}
+            <div className="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-200">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                  isTracking ? 'bg-emerald-100 text-emerald-600' : lastLocation ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-600'
+                }`}>
+                  <Activity size={20} />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Status</p>
+                  <p className="text-sm font-bold text-slate-900">
+                    {isTracking ? 'Broadcasting Live' : lastLocation ? 'Receiving Details' : 'Idle / Wait'}
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Coordinates Card */}
-            <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '14px',
-              padding: '18px 20px',
-            }}>
-              <p style={{ color: '#8892b0', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 6px 0' }}>
-                Current Position
-              </p>
-              <p style={{ color: '#ccd6f6', fontSize: '14px', fontWeight: 600, margin: 0, fontFamily: 'monospace' }}>
-                {lastLocation
-                  ? `${lastLocation.lat.toFixed(6)}, ${lastLocation.lng.toFixed(6)}`
-                  : 'Waiting for data...'
-                }
-              </p>
+            <div className="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-200">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <Crosshair size={20} />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Position</p>
+                  <p className="text-xs font-bold text-slate-900 font-mono">
+                    {lastLocation
+                      ? `${lastLocation.lat.toFixed(5)}, ${lastLocation.lng.toFixed(5)}`
+                      : 'N/A'
+                    }
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Last Updated Card */}
-            <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '14px',
-              padding: '18px 20px',
-            }}>
-              <p style={{ color: '#8892b0', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 6px 0' }}>
-                Last Updated
-              </p>
-              <p style={{ color: '#ccd6f6', fontSize: '14px', fontWeight: 600, margin: 0 }}>
-                {lastLocation
-                  ? new Date(lastLocation.timestamp).toLocaleTimeString()
-                  : '—'
-                }
-              </p>
+            <div className="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-200">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <Clock size={20} />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Updated</p>
+                  <p className="text-sm font-bold text-slate-900">
+                    {lastLocation
+                      ? new Date(lastLocation.timestamp).toLocaleTimeString()
+                      : '--:--:--'
+                    }
+                  </p>
+                </div>
+              </div>
             </div>
-
-            {/* Status Card */}
-            <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '14px',
-              padding: '18px 20px',
-            }}>
-              <p style={{ color: '#8892b0', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 6px 0' }}>
-                Tracking Status
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: isTracking ? '#10b981' : lastLocation ? '#f59e0b' : '#6b7280',
-                  boxShadow: isTracking ? '0 0 8px rgba(16,185,129,0.5)' : 'none',
-                  display: 'inline-block',
-                  animation: isTracking ? 'pulse 2s ease-in-out infinite' : 'none',
-                }} />
-                <span style={{ color: '#ccd6f6', fontSize: '14px', fontWeight: 600 }}>
-                  {isTracking ? 'Broadcasting Live' : lastLocation ? 'Receiving Updates' : 'Idle'}
-                </span>
+            
+            {/* Order Card */}
+            <div className="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-200">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <Box size={20} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Order Reference</p>
+                  <p className="text-sm font-bold text-slate-900 truncate" title={activeOrderId}>
+                    {activeOrderId}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         )}
-      </div>
 
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.5); }
-        }
-      `}</style>
+      </div>
     </div>
   );
 }

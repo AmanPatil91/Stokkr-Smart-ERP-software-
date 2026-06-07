@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireApiAuth } from '@/utils/supabase/api-auth';
+import { logAudit } from '@/lib/auditLog';
 
 export async function POST(request: Request) {
-  const { authorized, response } = await requireApiAuth(['manager', 'admin']);
+  const { authorized, response, user, role } = await requireApiAuth(['manager', 'admin']);
   if (!authorized) return response;
 
   try {
@@ -51,6 +52,15 @@ export async function POST(request: Request) {
         expiryAlertDays: expiryAlertDays || 7,
         lowStockAlertQty: lowStockAlertQty || 10,
       },
+    });
+
+    await logAudit({
+      user: { id: user?.id, email: user?.email, role },
+      action: 'CREATE',
+      module: 'Product',
+      entity_id: newProduct.id,
+      description: `Created new product ${newProduct.sku} - ${newProduct.name}`,
+      new_data: newProduct,
     });
 
     return NextResponse.json(newProduct, { status: 201 });

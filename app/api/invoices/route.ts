@@ -2,17 +2,21 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { calculateFifoCogs, reduceBatchQuantities } from '@/lib/cogsCalculator';
 import { requireApiAuth } from '@/utils/supabase/api-auth';
+import { logAudit } from '@/lib/auditLog';
+
+import { withValidation } from '@/lib/apiMiddleware';
+import { CreateInvoiceSchema } from '@/lib/validations';
 
 export async function POST(request: Request) {
-  const { authorized, response, user } = await requireApiAuth(['sales', 'admin']);
+  const { authorized, response, user, role } = await requireApiAuth(['sales', 'admin']);
   if (!authorized) return response;
 
-  try {
-    const body = await request.json();
-    const { partyId, items, isInterState, paymentMode } = body;
+  return withValidation(request, CreateInvoiceSchema, async (req, validatedData) => {
+    try {
+      const { partyId, items, isInterState, paymentMode } = validatedData;
 
     // Use a transaction for ALL operations, including reads, to maintain atomicity and isolated consistency.
-    await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx) => {
       // --- STRICT INVENTORY VALIDATION ---
       const verificationProductIds = items.map((i: any) => i.productId);
 
@@ -155,6 +159,17 @@ export async function POST(request: Request) {
           },
         });
       }
+
+      return { id: newInvoice.id, invoiceNumber: newInvoice.invoiceNumber, totalAmount: newInvoice.totalAmount };
+    });
+
+    await logAudit({
+      user: { id: user?.id, email: user?.email, role },
+      action: 'CREATE',
+      module: 'Invoice',
+      entity_id: result.id,
+      description: `Created invoice ${result.invoiceNumber} for total amount ${result.totalAmount}`,
+      new_data: { partyId, isInterState, paymentMode, itemsCount: items.length }
     });
 
     return NextResponse.json({ message: 'Invoice created successfully' }, { status: 201 });
@@ -169,6 +184,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ error: 'Transaction failed. No changes were saved.' }, { status: 500 });
   }
+  });
 }
 
 export async function GET(req: Request) {

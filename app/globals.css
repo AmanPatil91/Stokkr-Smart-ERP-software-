@@ -26,4 +26,209 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* ─── Chat Animations ──────────────────────────────────────────────────────── */
 
+@keyframes chat-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes chat-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes chat-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-pulse-dot {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chat-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+}
+
+@keyframes chat-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes suggestion-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chat Bubble Animations */
+.chat-msg-ai {
+  animation: chat-slide-in-left 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-msg-user {
+  animation: chat-slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-welcome {
+  animation: chat-fade-in 0.5s ease-out both;
+}
+
+/* Typing Indicator */
+.chat-typing-dot {
+  animation: chat-pulse-dot 1.4s ease-in-out infinite both;
+}
+
+.chat-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.chat-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* Input Glow */
+.chat-input-glow:focus {
+  animation: chat-glow 2s ease-in-out infinite;
+}
+
+/* Suggestion Chips */
+.chat-suggestion {
+  animation: suggestion-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chat-suggestion:nth-child(1) { animation-delay: 0.05s; }
+.chat-suggestion:nth-child(2) { animation-delay: 0.1s; }
+.chat-suggestion:nth-child(3) { animation-delay: 0.15s; }
+.chat-suggestion:nth-child(4) { animation-delay: 0.2s; }
+.chat-suggestion:nth-child(5) { animation-delay: 0.25s; }
+.chat-suggestion:nth-child(6) { animation-delay: 0.3s; }
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Chat Gradient Header */
+.chat-header-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+}
+
+/* Scrollbar styling for chat */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* ─── Typewriter Cursor ──────────────────────────────────────────────────── */
+
+@keyframes typewriter-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  color: #6366f1;
+  font-weight: 700;
+  font-size: 1.1em;
+  line-height: 1;
+  margin-left: 1px;
+  animation: typewriter-blink 0.8s step-end infinite;
+}
+
+/* ─── Currency Value Highlighting ────────────────────────────────────────── */
+
+.currency-highlight {
+  color: #059669;
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.08) 0%, rgba(16, 185, 129, 0.12) 100%);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(5, 150, 105, 0.15);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.currency-highlight:hover {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.14) 0%, rgba(16, 185, 129, 0.18) 100%);
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+/* ─── AI Response Paragraph Styling ──────────────────────────────────────── */
+
+.ai-response-text {
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.ai-response-text span.block {
+  margin-bottom: 2px;
+}
+
+.ai-response-text strong {
+  color: #1e293b;
+}
+
+.ai-response-text em {
+  font-style: italic;
+  opacity: 0.7;
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "prompt": "User: What are my total sales?\nBot:",
+    "completion": " Your total sales revenue represents the aggregate of all customer transactions. Based on the data, I can see the overall revenue figure along with the transaction count. This gives a clear picture of your business volume."
+  },
+  {
+    "prompt": "User: How is my profit looking?\nBot:",
+    "completion": " Let me analyze your profitability. The gross profit is calculated as the difference between your total sales revenue and total purchase costs. A healthy profit margin is typically above 15%. I recommend monitoring your cost-to-revenue ratio closely."
+  },
+  {
+    "prompt": "User: What are my top selling products?\nBot:",
+    "completion": " Here are your best-performing products ranked by revenue contribution. The top sellers are driving the majority of your income. I recommend ensuring consistent stock availability for these high-demand items."
+  },
+  {
+    "prompt": "User: Show me monthly sales breakdown\nBot:",
+    "completion": " Here is your month-wise sales performance. You can see seasonal patterns in the data. I recommend focusing marketing efforts during your historically weaker months to balance revenue distribution."
+  },
+  {
+    "prompt": "User: Who are my best customers?\nBot:",
+    "completion": " Your top customers by purchase volume are key revenue drivers. Maintaining strong relationships with these accounts is crucial. Consider offering loyalty programs or volume discounts to retain them."
+  },
+  {
+    "prompt": "User: How can I improve my sales?\nBot:",
+    "completion": " Based on your data, here are strategic recommendations: 1) Focus on your top-performing products and ensure they're always in stock. 2) Identify underperforming months and plan promotions. 3) Expand your customer base beyond top accounts. 4) Review pricing on high-volume items."
+  },
+  {
+    "prompt": "User: What is my profit margin?\nBot:",
+    "completion": " Your profit margin indicates how much of each rupee in revenue translates to profit. A margin above 15% is considered healthy for retail. If yours is below this, consider negotiating better supplier rates or optimizing your product pricing strategy."
+  },
+  {
+    "prompt": "User: Who are my top suppliers?\nBot:",
+    "completion": " Your procurement is concentrated among several key suppliers. Diversifying your supplier base can reduce dependency risk and provide leverage for better pricing negotiations."
+  },
+  {
+    "prompt": "User: Why is my profit low?\nBot:",
+    "completion": " Low profit typically results from high procurement costs relative to sales revenue. Key factors include: supplier pricing, product mix favoring low-margin items, wastage from expired stock, and pricing strategy. I recommend reviewing your cost structure and renegotiating supplier contracts."
+  },
+  {
+    "prompt": "User: Predict next month sales\nBot:",
+    "completion": " Based on historical trends and seasonal patterns, I can project the expected sales for the upcoming month. The prediction uses a weighted moving average combined with recent growth trajectory. Please note this is an estimate and actual results may vary."
+  },
+  {
+    "prompt": "User: Give me a business summary\nBot:",
+    "completion": " Here's a comprehensive overview of your business performance covering revenue, costs, profitability, top products, key customers, and notable trends. This snapshot helps you understand the overall health of your operations and identify areas for improvement."
+  },
+  {
+    "prompt": "User: Why are sales declining?\nBot:",
+    "completion": " Sales declines can be attributed to several factors: seasonal demand fluctuations, stock unavailability of popular items, increased competition, customer churn, or pricing issues. I recommend analyzing which products and customers have seen the biggest drops and addressing those specifically."
+  },
+  {
+    "prompt": "User: What products should I stock more?\nBot:",
+    "completion": " Based on your sales velocity data, you should prioritize restocking your top-selling products. Items with high demand but low current stock levels represent the biggest opportunity. Additionally, look at products with consistent month-over-month growth."
+  },
+  {
+    "prompt": "User: How is my business doing overall?\nBot:",
+    "completion": " Let me give you a holistic assessment. I'll look at your revenue trends, profitability, customer diversification, product performance, and cost management. Each of these areas contributes to your overall business health."
+  },
+  {
+    "prompt": "User: Compare sales and purchases\nBot:",
+    "completion": " The relationship between your sales revenue and purchase costs is crucial. A healthy business maintains a cost-to-revenue ratio below 85%. Your gross profit margin directly reflects this balance. I recommend optimizing procurement to maximize the gap between sales and costs."
+  },
+  {
+    "prompt": "User: Which month had the best sales?\nBot:",
+    "completion": " Looking at your monthly performance data, I can identify your peak revenue month. Understanding seasonal patterns helps you prepare inventory and staffing for high-demand periods, and plan promotional activities during slower months."
+  },
+  {
+    "prompt": "User: How to reduce costs?\nBot:",
+    "completion": " Cost reduction strategies include: 1) Negotiate bulk discounts with suppliers. 2) Reduce waste from expired inventory. 3) Optimize order quantities to avoid overstocking. 4) Compare prices across multiple suppliers. 5) Focus on high-margin products in your sales mix."
+  },
+  {
+    "prompt": "User: Tell me about my purchase expenses\nBot:",
+    "completion": " Your purchase expenses represent the total cost of goods procured. This includes payments to all suppliers across all product categories. Managing this efficiently is key to maintaining healthy profit margins."
+  },
+  {
+    "prompt": "User: Hello\nBot:",
+    "completion": " Hello! I'm your Stokkr AI Business Assistant. I can help you with sales analysis, profit insights, inventory management, and strategic recommendations. Ask me anything about your business data!"
+  },
+  {
+    "prompt": "User: What can you help me with?\nBot:",
+    "completion": " I can assist you with: Sales & Revenue analysis, Purchase & Cost tracking, Profit margin insights, Top products and customers, Monthly trend analysis, Business forecasting, Stock management recommendations, and strategic business advice. Just ask me anything!"
+  },
+  {
+    "prompt": "User: What are my total purchases?\nBot:",
+    "completion": " Your total purchase expenditure covers all procurement transactions. This figure is critical for calculating your gross profit and understanding your cost structure. I can also break this down by supplier or product category."
+  },
+  {
+    "prompt": "User: Show me top brands\nBot:",
+    "completion": " Here are the top-performing brands in your inventory ranked by sales revenue. Strong brand partnerships can lead to better pricing, exclusive products, and marketing support. I recommend leveraging your top brand relationships."
+  },
+  {
+    "prompt": "User: How to grow my business?\nBot:",
+    "completion": " Business growth strategies based on your data: 1) Scale your top-selling products. 2) Expand customer acquisition beyond current top accounts. 3) Explore new product categories. 4) Optimize pricing for maximum margin. 5) Reduce operational waste. 6) Invest in marketing during historically weak months."
+  },
+  {
+    "prompt": "User: What is my average monthly sales?\nBot:",
+    "completion": " Your average monthly sales figure represents the typical revenue you generate each month. Comparing individual months against this average helps identify overperformers and underperformers, guiding your seasonal strategy."
+  },
+  {
+    "prompt": "User: Any recommendations for my business?\nBot:",
+    "completion": " Based on analyzing your ERP data, here are my key recommendations: Focus on maintaining stock of top sellers, diversify your customer base, negotiate better supplier rates, monitor profit margins monthly, and plan promotions during historically slower periods."
+  },
+  {
+    "prompt": "User: Sales in January\nBot:",
+    "completion": " Let me pull up your January sales performance. I'll show you the total revenue and transaction count for that month, and compare it against your overall monthly average to see if it was a strong or weak period."
+  },
+  {
+    "prompt": "User: What about February?\nBot:",
+    "completion": " Here's a look at your February performance. I'll compare this with other months and your average to give you context on how this period performed relative to the rest of your business cycle."
+  },
+  {
+    "prompt": "User: Is my business profitable?\nBot:",
+    "completion": " Profitability depends on your gross margin — the gap between sales revenue and purchase costs. A margin above 15% is generally healthy for retail operations. Let me check your current figures and provide specific recommendations."
+  },
+  {
+    "prompt": "User: How many products do I sell?\nBot:",
+    "completion": " Your product catalog size and diversity are important for business resilience. Having too much concentration in a few products creates risk, while a well-diversified portfolio provides stability across market conditions."
+  },
+  {
+    "prompt": "User: Thank you\nBot:",
+    "completion": " You're welcome! I'm always here to help you make better business decisions. Feel free to ask me anything about your sales, purchases, inventory, or business strategy anytime."
+  }
+]

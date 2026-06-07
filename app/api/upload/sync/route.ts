@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { logAudit } from '@/lib/auditLog';
 
 export async function POST(request: Request) {
     try {
@@ -115,6 +116,14 @@ export async function POST(request: Request) {
                 inventoryLedgersRecorded: inventoryTransactions,
                 skippedLines: skippedRows.length
             }
+        });
+
+        // Log the batch sync summary
+        await logAudit({
+            user: null, // Since this might not have full session in the request or requires a wrapper
+            action: 'CREATE',
+            module: 'Inventory',
+            description: `Imported legacy auto-sync: ${productCount} products, ${partyCount} parties, ${inventoryTransactions} ledgers.`,
         });
 
     } catch (error: any) {

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "sales_summary",
+    "content": "Total sales are Rs. 213,630,775.65 generated from 1081 transactions."
+  },
+  {
+    "id": "purchases_summary",
+    "content": "Total purchases are Rs. 191,030,480.57 generated from 1129 transactions."
+  },
+  {
+    "id": "profit_analysis",
+    "content": "The gross profit is Rs. 22,600,295.08 with a profit margin of 10.6%. The total sales are Rs. 213,630,775.65 and total purchases are Rs. 191,030,480.57."
+  },
+  {
+    "id": "profit_recommendation_low",
+    "content": "Business recommendation: The current profit margin is 10.6%, which is below the healthy 15% threshold. Key recommendations: 1. Negotiate better supplier rates. 2. Review pricing on high-volume items. 3. Reduce waste. 4. Focus on high-margin products."
+  },
+  {
+    "id": "cost_ratio_analysis",
+    "content": "The cost-to-revenue ratio is 89.4%."
+  },
+  {
+    "id": "top_products",
+    "content": "The top selling products by revenue are: YIPPEE MRP-15 (Rs. 33,664,227.96, 3035335 units), BOUNCE ORANGE MRP 5 (Rs. 24,010,398.21, 7067952 units), BOUNCE CHOCO TWIST MRP 5 (Rs. 21,389,678.70, 6304812 units), OTHER SUPPORT SERVICES AT PUNE (Rs. 17,551,422.52, 31 units), NISHA BLACK MRP 15 (Rs. 15,978,390.00, 2855 units), WHEEL LMN & ORNG PWD A+ NILE 1 (Rs. 12,764,463.65, 8158 units), YIPPEE MRP 5(336PC) (Rs. 9,774,787.25, 2408784 units), BOURBON Rs.10 (Rs. 9,159,597.36, 1265761 units), WHEEL LMN & ORNGPWD A+ NILE 50 (Rs. 6,745,623.30, 7050 units), SUN.MARIE LIGHT MRP 10(72PC) (Rs. 6,501,581.62, 905400 units)."
+  },
+  {
+    "id": "best_product_insight",
+    "content": "The number 1 best selling product is YIPPEE MRP-15 which accounts for 15.8% of total revenue with 3035335 units sold."
+  },
+  {
+    "id": "top_customers",
+    "content": "The top customers (parties) driving revenue are: SHREE MOMAI ENTERPRISES/MANNEQ (Rs. 33,347,958.30, 99 transactions), VITTANGI TRADING PVT.LTD (Rs. 27,668,728.52, 124 transactions), SAI TRADERS (Rs. 27,359,378.26, 88 transactions), BHANU TRADERS (Rs. 19,368,537.70, 75 transactions), NAITIK SALES (Rs. 17,618,485.67, 107 transactions), Pallavi Infrastructure (Rs. 9,221,634.52, 13 transactions), OM TRADERS (Rs. 9,178,082.73, 28 transactions), TEERTH ENTERPRISE (Rs. 7,986,865.68, 39 transactions), LOVELY SWEETS (Rs. 6,146,472.61, 50 transactions), RATNARAJSHREE TRADERS (Rs. 5,205,672.11, 33 transactions)."
+  },
+  {
+    "id": "top_suppliers",
+    "content": "The top suppliers are: ITC LIMITED                   PUNE (Rs. 90,980,317.35, 849 transactions), PARAS ENTERPRISESS (Rs. 37,477,935.56, 66 transactions), CASH (Rs. 21,845,473.25, 80 transactions), TEERTH ENTERPRISES (Rs. 12,516,940.16, 23 transactions), SHREE INDUSTRIES (Rs. 10,770,671.78, 42 transactions), NAAD ENTERPRISES (Rs. 9,319,056.72, 49 transactions), LAXMI MARKETING AGENCIES (Rs. 6,372,868.75, 9 transactions), OM ENTRPRISES                 PUNE (Rs. 888,433.50, 6 transactions), RIYANSH ENTERPRISES (Rs. 858,783.50, 5 transactions)."
+  },
+  {
+    "id": "monthly_sales_breakdown",
+    "content": "Monthly sales breakdown: January (Rs. 18,417,357.68), February (Rs. 29,074,914.01), April (Rs. 14,310,348.59), May (Rs. 23,841,343.93), June (Rs. 17,505,769.89), July (Rs. 14,612,684.81), August (Rs. 20,360,133.59), September (Rs. 22,734,356.04), October (Rs. 10,047,677.26), November (Rs. 19,638,743.91), December (Rs. 23,087,445.94)."
+  },
+  {
+    "id": "monthly_sales_insights",
+    "content": "The average monthly sales are Rs. 19,420,979.60. The best performing month is February with Rs. 29,074,914.01. The weakest month is October with Rs. 10,047,677.26."
+  },
+  {
+    "id": "sales_trend_forecast",
+    "content": "Recent month-over-month sales growth is +17.6%. The sales trend is upward. Predicted sales for next month are Rs. 21,145,330.62."
+  },
+  {
+    "id": "general_business_advice",
+    "content": "General strategies to improve sales and grow the business: 1. Ensure top-selling products are always available in stock. 2. Expand customer base beyond current top accounts to reduce dependency. 3. Use monthly trends to plan promotions strategically during weaker months. 4. Reduce operational waste and negotiate with top suppliers."
+  }
+]

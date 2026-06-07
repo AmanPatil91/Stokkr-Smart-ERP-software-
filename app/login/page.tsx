@@ -49,6 +49,9 @@ export default function LoginPage() {
                 });
                 if (signInError) throw signInError;
 
+                // Log the successful login securely
+                await fetch('/api/auth/log-login', { method: 'POST' }).catch(() => {});
+
                 router.push('/');
                 router.refresh();
             }

@@ -3,13 +3,16 @@ import { prisma } from '@/lib/prisma';
 import { requireApiAuth } from '@/utils/supabase/api-auth';
 
 
+import { withValidation } from '@/lib/apiMiddleware';
+import { CreatePurchaseSchema } from '@/lib/validations';
+
 export async function POST(request: Request) {
   const { authorized, response, user } = await requireApiAuth(['admin', 'manager', 'sales', 'accountant']);
   if (!authorized) return response;
 
-  try {
-    const body = await request.json();
-    const { partyId, items } = body;
+  return withValidation(request, CreatePurchaseSchema, async (req, validatedData) => {
+    try {
+      const { partyId, items } = validatedData;
 
     const totalAmount = items.reduce(
       (sum: number, item: any) => sum + item.quantity * item.pricePerItem,
@@ -66,4 +69,5 @@ export async function POST(request: Request) {
     console.error('API Error (Purchase Transaction Rolled Back):', error);
     return NextResponse.json({ error: 'Transaction failed. No changes were saved.' }, { status: 500 });
   }
+  });
 }

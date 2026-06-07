@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireApiAuth } from '@/utils/supabase/api-auth';
+import { logAudit } from '@/lib/auditLog';
 
 export async function POST(request: Request) {
+  const { user, role } = await requireApiAuth(); // just to get user details
+  
   try {
     const body = await request.json();
     const { productId, cost, supplierId, quantity, expiry } = body;
@@ -11,7 +15,7 @@ export async function POST(request: Request) {
     const parsedQuantity = parseFloat(quantity);
     const parsedCost = parseFloat(cost);
 
-    await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx) => {
       // Auto-generate Batch Number
       const lastBatch = await tx.batch.findFirst({
         where: {
@@ -73,6 +77,17 @@ export async function POST(request: Request) {
           paymentStatus: 'PENDING', // Starts as PENDING since payableAmount > 0
         },
       });
+
+      return { id: newBatch.id, batchNumber: newBatch.batchNumber };
+    });
+
+    await logAudit({
+      user: { id: user?.id, email: user?.email, role },
+      action: 'CREATE',
+      module: 'Inventory',
+      entity_id: result.id,
+      description: `Added new batch ${result.batchNumber} for product ${productId}`,
+      new_data: { quantity: parsedQuantity, cost: parsedCost, supplierId }
     });
 
     return NextResponse.json({ message: 'Batch added successfully' }, { status: 201 });

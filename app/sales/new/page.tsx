@@ -164,7 +164,7 @@ export default function NewSalesInvoice() {
   const grandTotal = overallSubtotal + overallTax;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-slate-50 p-6 md:p-8">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Create Sales Invoice (Tax Enabled)</h1>
@@ -173,12 +173,12 @@ export default function NewSalesInvoice() {
 
         {error && <div className="bg-red-50 border border-red-200 text-red-700 p-4 mb-6 rounded-lg">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div>
-              <label className="block text-gray-900 font-semibold mb-2">Select Customer</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Select Customer</label>
               <select
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                 value={selectedPartyId}
                 onChange={(e) => setSelectedPartyId(e.target.value)}
                 required
@@ -244,9 +244,9 @@ export default function NewSalesInvoice() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-gray-900 font-semibold mb-2">Product</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Product</label>
                       <select
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                         value={item.productId}
                         onChange={(e) => handleProductChange(index, e.target.value)}
                         required
@@ -260,10 +260,10 @@ export default function NewSalesInvoice() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-gray-900 font-semibold mb-2">SKU</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">SKU</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm shadow-sm text-slate-500 cursor-not-allowed"
                         value={selectedProduct?.sku || ''}
                         disabled
                       />
@@ -294,11 +294,11 @@ export default function NewSalesInvoice() {
                     </div>
 
                     <div>
-                      <label className="block text-gray-900 font-semibold mb-2">Price/Unit</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Price/Unit</label>
                       <input
                         type="number"
                         step="0.01"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                         value={item.pricePerItem}
                         onChange={(e) => handleItemChange(index, 'pricePerItem', e.target.value)}
                         required
@@ -306,14 +306,14 @@ export default function NewSalesInvoice() {
                     </div>
 
                     <div>
-                      <label className="block text-gray-900 font-semibold mb-2">Subtotal</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Subtotal</label>
                       <div className="w-full px-4 py-2 border border-transparent rounded-lg bg-gray-200 text-gray-800 text-right">
                         {formatINR(item.subtotal)}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-gray-900 font-semibold mb-2">Tax ({selectedProduct?.gstRate || 0}%)</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Tax ({selectedProduct?.gstRate || 0}%)</label>
                       <div className="w-full px-4 py-2 border border-transparent rounded-lg bg-blue-100 text-blue-900 text-right">
                         +{formatINR(item.taxAmount)}
                       </div>
@@ -334,7 +334,7 @@ export default function NewSalesInvoice() {
           <button
             type="button"
             onClick={handleAddItem}
-            className="bg-gray-100 text-gray-800 border border-gray-300 px-6 py-2 rounded-lg hover:bg-gray-200 font-semibold mb-8"
+            className="bg-white text-slate-700 border border-slate-300 px-6 py-2.5 rounded-lg hover:bg-slate-50 font-medium text-sm shadow-sm mb-8 transition-colors"
           >
             + Add Another Item
           </button>
@@ -368,7 +368,7 @@ export default function NewSalesInvoice() {
 
           <button
             type="submit"
-            className={`w-full py-4 rounded-lg font-bold text-lg transition-colors shadow-sm ${loading || items.some(item => item.productId && item.quantity > (stockMap[item.productId] || 0))
+            className={`w-full py-3 rounded-lg font-bold text-base transition-colors shadow-sm ${loading || items.some(item => item.productId && item.quantity > (stockMap[item.productId] || 0))
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
               : 'bg-green-600 text-white hover:bg-green-700'
               }`}

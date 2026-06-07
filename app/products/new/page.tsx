@@ -118,7 +118,7 @@ export default function AddProductPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen bg-slate-50 p-6 md:p-8">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -129,7 +129,7 @@ export default function AddProductPage() {
         {error && <div className="bg-red-50 border border-red-200 text-red-700 p-4 mb-6 rounded-lg">{error}</div>}
 
         {/* Form Card */}
-        <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Basic Info */}
             <div className="space-y-4">
@@ -137,10 +137,10 @@ export default function AddProductPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Product Name</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Product Name</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={productName}
                     onChange={(e) => setProductName(e.target.value)}
                     required
@@ -148,10 +148,10 @@ export default function AddProductPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Product ID (SKU)</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Product ID (SKU)</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none bg-gray-100 text-gray-500 cursor-not-allowed"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm shadow-sm text-slate-500 cursor-not-allowed"
                     value={productId || "Generating..."}
                     readOnly
                   />
@@ -161,11 +161,11 @@ export default function AddProductPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Selling Price</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Selling Price</label>
                   <input
                     type="number"
                     step="0.01"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={price}
                     onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : '')}
                     required
@@ -173,11 +173,11 @@ export default function AddProductPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Cost Price</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Cost Price</label>
                   <input
                     type="number"
                     step="0.01"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={cost}
                     onChange={(e) => setCost(e.target.value ? Number(e.target.value) : '')}
                     required
@@ -208,9 +208,9 @@ export default function AddProductPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
                 {/* Step 1: Category */}
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Step 1: Category</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Step 1: Category</label>
                   <select
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={selectedCategory}
                     onChange={(e) => handleCategoryChange(e.target.value)}
                   >
@@ -223,9 +223,9 @@ export default function AddProductPage() {
 
                 {/* Step 2: HSN Code (Filtered) */}
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Step 2: HSN Code</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Step 2: HSN Code</label>
                   <select
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={selectedHsn}
                     onChange={(e) => handleHsnChange(e.target.value)}
                     disabled={!selectedCategory && !manualOverride}
@@ -246,7 +246,7 @@ export default function AddProductPage() {
               {/* Auto-filled Info */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                 <div className="md:col-span-2">
-                  <label className="block text-gray-900 font-semibold mb-2">Description</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Description</label>
                   <input
                     type="text"
                     className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${!manualOverride ? 'bg-gray-100 text-gray-700' : ''}`}
@@ -258,7 +258,7 @@ export default function AddProductPage() {
                 </div>
 
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">GST Rate (%)</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">GST Rate (%)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -313,11 +313,11 @@ export default function AddProductPage() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Expiry Alert Days</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Expiry Alert Days</label>
                   <p className="text-sm text-gray-600 mb-2">Days before batch expiry to trigger alert</p>
                   <input
                     type="number"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={expiryAlertDays}
                     onChange={(e) => setExpiryAlertDays(e.target.value)}
                     min="1"
@@ -327,11 +327,11 @@ export default function AddProductPage() {
                 </div>
 
                 <div>
-                  <label className="block text-gray-900 font-semibold mb-2">Low Stock Alert Quantity</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Low Stock Alert Quantity</label>
                   <p className="text-sm text-gray-600 mb-2">Minimum total stock across all batches</p>
                   <input
                     type="number"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                     value={lowStockAlertQty}
                     onChange={(e) => setLowStockAlertQty(e.target.value)}
                     min="0"
@@ -343,7 +343,7 @@ export default function AddProductPage() {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-blue-300 font-semibold transition-colors"
+              className="w-full bg-indigo-600 text-white py-2.5 rounded-lg hover:bg-indigo-700 disabled:bg-indigo-300 font-medium shadow-sm transition-all focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
               disabled={loading}
             >
               {loading ? 'Creating...' : 'Create Product'}
